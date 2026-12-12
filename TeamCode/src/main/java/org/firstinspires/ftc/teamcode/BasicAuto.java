@@ -23,7 +23,7 @@ public class BasicAuto extends LinearOpMode {
         DcMotor backRightDrive = hardwareMap.get(DcMotor.class, "back_right_drive");
         DcMotor turret = hardwareMap.get(DcMotor.class, "turret");
         DcMotor flywheel = hardwareMap.get(DcMotor.class, "flywheel");
-        CRServo loader = hardwareMap.get(CRServo.class, "loaderServo");
+        DcMotor loader = hardwareMap.get(DcMotor.class, "loaderMotor");
 
 
         frontLeftDrive.setDirection(DcMotor.Direction.REVERSE);

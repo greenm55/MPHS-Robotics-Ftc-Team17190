@@ -2,9 +2,7 @@ package org.firstinspires.ftc.teamcode.Helpers;
 
 import static com.qualcomm.robotcore.hardware.DcMotorSimple.Direction.REVERSE;
 
-import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
@@ -14,12 +12,12 @@ public class Intake {
     int fakeCycle;
     boolean loaderRunning = false;
     ElapsedTime time = new ElapsedTime();
-    DcMotor intake;
-    CRServo loader;
+    DcMotor intake, loader;
+
 
     public Intake(int max, int count, HardwareMap hardwareMap) {
         intake = hardwareMap.get(DcMotor.class, "intake");
-        loader = hardwareMap.get(CRServo.class, "loaderServo");
+        loader = hardwareMap.get(DcMotor.class, "loaderMotor");
         loader.setDirection(REVERSE);
         this.ballMax = max;
         this.ballCount = count;
@@ -27,7 +25,7 @@ public class Intake {
 
     public Intake(HardwareMap hardwareMap) {
         intake = hardwareMap.get(DcMotor.class, "intake");
-        loader = hardwareMap.get(CRServo.class, "loaderServo");
+        loader = hardwareMap.get(DcMotor.class, "loaderMotor");
         loader.setDirection(REVERSE);
         this.ballMax = 4;
         this.ballCount = 0;
@@ -37,7 +35,7 @@ public class Intake {
         fakeCycle++;
         ballCount = checkBalls();
         runIntake(1);
-        return ballMax - ballCount > 0; //
+        return ballMax - ballCount > 0;
     }
 
     public int checkBalls() {
