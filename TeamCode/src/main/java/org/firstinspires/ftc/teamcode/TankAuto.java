@@ -43,8 +43,8 @@ public class TankAuto extends LinearOpMode {
        float trigger;
        int fly = 4000;
        double hoodPos=.5;
-       double wheelMax = 1;
-       double wheelMin = 0;
+       double wheelMax = .4;
+       double wheelMin = .8;
 
         waitForStart();
 
@@ -85,10 +85,12 @@ public class TankAuto extends LinearOpMode {
 
             loader.setPower(gamepad2.left_stick_y);
 
-            if (gamepad2.right_bumper){
+            if (gamepad2.rightBumperWasPressed()){
                 hoodPos +=.05;
-            } else if (gamepad2.left_bumper) {
+                hoodPos = Math.min(hoodPos, .75);
+            } else if (gamepad2.leftBumperWasPressed()) {
                 hoodPos -= .05;
+                hoodPos = Math.max(hoodPos, 0.1);
             }
             hood.setPosition(hoodPos);
 
@@ -97,7 +99,7 @@ public class TankAuto extends LinearOpMode {
             } else if (gamepad2.left_stick_button) {
                 wheelAdjust.setPosition(wheelMin);
             }
-
+            telemetry.addData("posTar", hoodPos);
             telemetry.update();
         }
     }
