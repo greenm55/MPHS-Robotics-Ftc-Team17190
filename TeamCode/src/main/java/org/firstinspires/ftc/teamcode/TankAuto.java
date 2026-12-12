@@ -94,9 +94,9 @@ public class TankAuto extends LinearOpMode {
             }
             hood.setPosition(hoodPos);
 
-            if (gamepad2.right_stick_button){
+            if (gamepad2.dpad_right){
                 wheelAdjust.setPosition(wheelMax);
-            } else if (gamepad2.left_stick_button) {
+            } else if (gamepad2.dpad_left) {
                 wheelAdjust.setPosition(wheelMin);
             }
             telemetry.addData("posTar", hoodPos);
